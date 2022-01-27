@@ -15,7 +15,11 @@ public class CalcEngine
 
     private int displayValue;
 
+    private int firstStoredValue;
 
+    private String arithmeticOperator;
+    //keeps previous number on display;
+    private boolean newNumber;
 
 
 
@@ -26,9 +30,10 @@ public class CalcEngine
      */
     public CalcEngine()
     {
-
-
-
+        displayValue = 0;
+        firstStoredValue = 0;
+        arithmeticOperator = "none";
+        newNumber = false;
 
 
 
@@ -41,7 +46,7 @@ public class CalcEngine
      */
     public int getDisplayValue()
     {
-
+        return this.displayValue;
     }
 
     /**
@@ -52,6 +57,24 @@ public class CalcEngine
      */
     public void numberPressed(int number)
     {
+
+        if(newNumber){
+            displayValue = 0;
+            newNumber = false;
+        }
+        displayValue = displayValue*10 + validNumber(number);
+
+
+
+    }
+
+    public int validNumber(int number){
+        if(number > 9 ){
+            return 9;
+        } else if (number <0){
+            return 0;
+        }
+        return number;
     }
 
     /**
@@ -59,10 +82,9 @@ public class CalcEngine
      */
     public void plus()
     {
-
-
-
-
+        firstStoredValue = displayValue;
+        arithmeticOperator = "plus";
+        newNumber = true;
 
     }
 
@@ -71,6 +93,9 @@ public class CalcEngine
      */
     public void minus()
     {
+        firstStoredValue = displayValue;
+        arithmeticOperator = "minus";
+        newNumber = true;
     }
 
     /**
@@ -78,6 +103,14 @@ public class CalcEngine
      */
     public void equals()
     {
+        if(arithmeticOperator.equals("plus")){
+            displayValue = firstStoredValue + displayValue;
+        } else if(arithmeticOperator.equals("minus")){
+            displayValue = firstStoredValue -displayValue;
+        }
+
+        resetStorage();
+        newNumber = true;
 
 
 
@@ -86,10 +119,19 @@ public class CalcEngine
     }
 
     /**
+     * resets the storage
+     */
+    public void resetStorage(){
+        arithmeticOperator = "none";
+        firstStoredValue = 0;
+    }
+    /**
      * The 'C' (clear) button was pressed.
      */
     public void clear()
     {
+        displayValue = 0;
+        resetStorage();
 
 
 

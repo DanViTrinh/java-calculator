@@ -40,6 +40,15 @@ class TestCalcEngine {
         assertEquals(0,calc.getDisplayValue());
     }
 
+    @Test
+    void testPressNumberAfterPlus(){
+        CalcEngine calc = new CalcEngine();
+        calc.numberPressed(1);
+        calc.plus();
+        calc.numberPressed(5);
+        assertEquals(5,calc.getDisplayValue());
+    }
+
 
     @Test
     void testAddNumber(){
@@ -57,5 +66,29 @@ class TestCalcEngine {
 
 
     }
+
+    @Test
+    void testSubtractNumber(){
+        CalcEngine calc = new CalcEngine();
+        calc.numberPressed(9);
+        calc.minus();
+        calc.numberPressed(6);
+        calc.equals();
+        assertEquals(3, calc.getDisplayValue());
+    }
+
+
+    @Test
+    void testMultipleOperations(){
+        CalcEngine calc = new CalcEngine();
+        calc.numberPressed(9);
+        calc.minus();
+        calc.numberPressed(6);
+        calc.equals();
+        calc.numberPressed(4);
+        assertEquals(4 ,calc.getDisplayValue());
+    }
+
+
 
 }
