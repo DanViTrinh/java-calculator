@@ -9,12 +9,30 @@ package no.ntnu.idatg2001.calculator;
 public class CalcEngine
 {
     // Put instance variables here.
+    private static final String TITLE ="Calculator";
+    private static final String AUTHOR ="IDATG2001";
+    private static final String VERSION ="v1.0-SNAPSHOT";
+
+    private int displayValue;
+
+
+
+
+
+
 
     /**
      * Create a CalcEngine.
      */
     public CalcEngine()
     {
+
+
+
+
+
+
+
     }
 
     /**
@@ -23,7 +41,7 @@ public class CalcEngine
      */
     public int getDisplayValue()
     {
-        return 0;
+
     }
 
     /**
@@ -41,6 +59,11 @@ public class CalcEngine
      */
     public void plus()
     {
+
+
+
+
+
     }
 
     /**
@@ -55,6 +78,11 @@ public class CalcEngine
      */
     public void equals()
     {
+
+
+
+
+
     }
 
     /**
@@ -62,6 +90,9 @@ public class CalcEngine
      */
     public void clear()
     {
+
+
+
     }
 
     /**
@@ -69,7 +100,7 @@ public class CalcEngine
      */
     public String getTitle()
     {
-        return "";
+        return TITLE;
     }
 
     /**
@@ -78,7 +109,7 @@ public class CalcEngine
      */
     public String getAuthor()
     {
-        return "";
+        return AUTHOR;
     }
 
     /**
@@ -87,6 +118,6 @@ public class CalcEngine
      */
     public String getVersion()
     {
-        return "";
+        return VERSION;
     }
 }
