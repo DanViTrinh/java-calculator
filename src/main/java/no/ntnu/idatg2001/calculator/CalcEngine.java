@@ -14,14 +14,10 @@ public class CalcEngine
     private static final String VERSION ="v1.0-SNAPSHOT";
 
     private int displayValue;
-
     private int firstStoredValue;
-
     private String arithmeticOperator;
     //keeps previous number on display;
     private boolean newNumber;
-
-
 
 
 
@@ -34,10 +30,6 @@ public class CalcEngine
         firstStoredValue = 0;
         arithmeticOperator = "none";
         newNumber = false;
-
-
-
-
     }
 
     /**
@@ -57,17 +49,19 @@ public class CalcEngine
      */
     public void numberPressed(int number)
     {
-
         if(newNumber){
             displayValue = 0;
             newNumber = false;
         }
         displayValue = displayValue*10 + validNumber(number);
 
-
-
     }
 
+    /**
+     * Checks if the number given is between 0 and 9
+     * @param number to be checked
+     * @return either 0 or 10 for wrong numbers and the given number for correct numbers
+     */
     public int validNumber(int number){
         if(number > 9 ){
             return 9;
@@ -108,14 +102,8 @@ public class CalcEngine
         } else if(arithmeticOperator.equals("minus")){
             displayValue = firstStoredValue -displayValue;
         }
-
         resetStorage();
         newNumber = true;
-
-
-
-
-
     }
 
     /**
@@ -132,9 +120,6 @@ public class CalcEngine
     {
         displayValue = 0;
         resetStorage();
-
-
-
     }
 
     /**
