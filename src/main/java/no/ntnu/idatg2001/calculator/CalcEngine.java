@@ -26,10 +26,7 @@ public class CalcEngine
      */
     public CalcEngine()
     {
-        displayValue = 0;
-        firstStoredValue = 0;
-        arithmeticOperator = "none";
-        newNumber = false;
+        clear();
     }
 
     /**
@@ -118,6 +115,7 @@ public class CalcEngine
      */
     public void clear()
     {
+        newNumber = false;
         displayValue = 0;
         resetStorage();
     }
